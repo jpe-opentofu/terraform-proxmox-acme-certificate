@@ -52,7 +52,8 @@ run "consumer_shape_creates_matching_resources" {
 
   assert {
     condition = (
-      proxmox_acme_certificate.named["node-ui"].node_name == proxmox_acme_certificate.named["app-one"].node_name &&
+      proxmox_acme_certificate.named["node-ui"].node_name == "pve1" &&
+      proxmox_acme_certificate.named["app-one"].node_name == "pve1" &&
       proxmox_acme_certificate.named["node-ui"].account == "production" &&
       proxmox_acme_certificate.named["app-one"].account == "staging"
     )
