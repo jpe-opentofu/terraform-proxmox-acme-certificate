@@ -17,9 +17,9 @@ run "configures_acme_account" {
 
   assert {
     condition = (
-      proxmox_acme_account.account.name == "example-account" &&
-      proxmox_acme_account.account.contact == "admin@example.com" &&
-      proxmox_acme_account.account.directory == "https://acme-v02.api.letsencrypt.org/directory"
+      proxmox_acme_account.account[0].name == "example-account" &&
+      proxmox_acme_account.account[0].contact == "admin@example.com" &&
+      proxmox_acme_account.account[0].directory == "https://acme-v02.api.letsencrypt.org/directory"
     )
     error_message = "The ACME account should use the configured name and contact and default to production."
   }
@@ -42,8 +42,8 @@ run "configures_dns_plugin" {
 
   assert {
     condition = (
-      proxmox_acme_dns_plugin.dns_plugin.plugin == "example-route53" &&
-      proxmox_acme_dns_plugin.dns_plugin.api == "aws"
+      proxmox_acme_dns_plugin.dns_plugin[0].plugin == "example-route53" &&
+      proxmox_acme_dns_plugin.dns_plugin[0].api == "aws"
     )
     error_message = "The DNS plugin resource should use the configured plugin ID and API name."
   }

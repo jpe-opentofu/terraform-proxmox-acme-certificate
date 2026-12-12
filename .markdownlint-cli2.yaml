@@ -3,6 +3,9 @@ config:
     line_length: 160
     tables: true
     strict: true
+  # Generated docs repeat a name under Inputs and Outputs; headings only need to be unique among siblings.
+  MD024:
+    siblings_only: true
 
 ignores:
   - "CHANGELOG.md"
